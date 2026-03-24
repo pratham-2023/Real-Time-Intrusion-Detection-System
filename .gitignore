@@ -1,0 +1,9 @@
+venv/
+.venv39/
+.venv312/
+.mplconfig/
+__pycache__/
+.vscode/
+*.csv
+python-3.9.13-amd64.exe
+npcap-1.71.exe

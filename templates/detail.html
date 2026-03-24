@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow {{ flow.flow_id }} Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/media.css') }}">
+</head>
+<body class="detail-page">
+    <div class="page-shell">
+        <section class="hero-card detail-hero reveal">
+            <div>
+                <a class="back-link" href="{{ url_for('index') }}">Back to dashboard</a>
+                <p class="eyebrow">Flow Drilldown</p>
+                <h1>Flow #{{ flow.flow_id }}</h1>
+                <p class="hero-copy">
+                    {{ flow.src }} to {{ flow.dest }} using {{ flow.protocol }}.
+                    This view summarizes the latest prediction and the metrics that make the sample presentable in a demo.
+                </p>
+            </div>
+            <div class="detail-risk-card">
+                <span class="stat-label">Risk Level</span>
+                <strong style="color: {{ flow.risk_color }};">{{ flow.risk }}</strong>
+                <p>{{ flow.status_label }}</p>
+            </div>
+        </section>
+
+        <section class="stats-grid reveal">
+            <article class="stat-card">
+                <span class="stat-label">Prediction</span>
+                <strong>{{ flow.classification }}</strong>
+                <p>Model output for this flow</p>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Confidence</span>
+                <strong>{{ "%.2f"|format(flow.probability) }}</strong>
+                <p>Detection score</p>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Process</span>
+                <strong>{{ flow.app_name }}</strong>
+                <p>PID {{ flow.pid }}</p>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Mode</span>
+                <strong>{{ flow.mode }}</strong>
+                <p>Source of this record</p>
+            </article>
+        </section>
+
+        <section class="dashboard-grid detail-grid">
+            <article class="panel reveal">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Primary Metrics</p>
+                        <h2>Flow Overview</h2>
+                    </div>
+                </div>
+                <div class="metric-list">
+                    {% for label, value in flow.metrics.items() %}
+                    <div class="metric-row">
+                        <span>{{ label }}</span>
+                        <strong>{{ value }}</strong>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <article class="panel reveal">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Suspicion Drivers</p>
+                        <h2>Feature Influence Snapshot</h2>
+                    </div>
+                </div>
+                <div class="factors">
+                    {% for factor in flow.factors %}
+                    <div class="factor-row">
+                        <div class="factor-meta">
+                            <span>{{ factor.label }}</span>
+                            <strong>{{ factor.value }}%</strong>
+                        </div>
+                        <div class="factor-bar">
+                            <span style="width: {{ factor.value }}%;"></span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </article>
+        </section>
+    </div>
+</body>
+</html>

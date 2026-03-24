@@ -1,0 +1,43 @@
+@media (max-width: 980px) {
+    .hero-card,
+    .stats-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-badges,
+    .detail-risk-card {
+        justify-content: flex-start;
+        justify-self: start;
+        text-align: left;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        width: min(100% - 20px, 1200px);
+        padding-top: 20px;
+    }
+
+    .hero-card,
+    .panel,
+    .stat-card {
+        border-radius: 20px;
+        padding: 20px;
+    }
+
+    h1 {
+        max-width: none;
+        font-size: 2.3rem;
+    }
+
+    .spotlight-body p:first-child {
+        font-size: 1.45rem;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+        font-size: 0.88rem;
+    }
+}

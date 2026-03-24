@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Threat Monitor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/media.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <section class="hero-card reveal">
+            <div>
+                <p class="eyebrow">Aarchi ke Project ka Dashboard</p>
+                <h1>Real-Time Intrusion Detection Monitor</h1>
+                <p class="hero-copy">
+                    A live frontend for monitoring network flows, risk levels, and unusual traffic behavior.
+                    This version includes a stable demo stream so the project always has meaningful output.
+                </p>
+                <div id="capture-banner" class="capture-banner capture-banner-idle">
+                    <span class="capture-dot"></span>
+                    <strong id="capture-banner-title">Preparing capture engine</strong>
+                    <span id="capture-banner-text">Waiting for backend status...</span>
+                    <span id="capture-banner-count" class="capture-stat">0 flows</span>
+                    <span id="capture-banner-time" class="capture-stat">No updates yet</span>
+                </div>
+            </div>
+            <div class="hero-badges">
+                <span class="pill">Live updates</span>
+                <span class="pill">Socket.IO</span>
+                <span class="pill">Demo-ready</span>
+            </div>
+        </section>
+
+        <section class="stats-grid reveal">
+            <article class="stat-card">
+                <span class="stat-label">Connection</span>
+                <strong id="connection-status">Connecting...</strong>
+                <p id="stream-mode">Waiting for stream</p>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Flows Tracked</span>
+                <strong id="flow-count">0</strong>
+                <p>Recent network activity entries</p>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Top Risk</span>
+                <strong id="top-risk">Minimal</strong>
+                <p id="top-risk-note">No suspicious activity yet</p>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Latest Route</span>
+                <strong id="latest-route">Waiting...</strong>
+                <p id="latest-label">No flow received</p>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel reveal">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Traffic Pressure</p>
+                        <h2>Most Active Source IPs</h2>
+                    </div>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </article>
+
+            <article class="panel spotlight reveal">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Latest Detection</p>
+                        <h2>Threat Spotlight</h2>
+                    </div>
+                    <span id="spotlight-risk" class="risk-chip neutral">No data</span>
+                </div>
+                <div class="spotlight-body">
+                    <p id="spotlight-title">Waiting for the first flow...</p>
+                    <p id="spotlight-meta">The dashboard will update automatically when traffic arrives.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel table-panel reveal">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Recent Flows</p>
+                    <h2>Captured Traffic Summary</h2>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table id="flow-table">
+                    <thead>
+                        <tr>
+                            <th>Flow ID</th>
+                            <th>Source</th>
+                            <th>Src Port</th>
+                            <th>Destination</th>
+                            <th>Dst Port</th>
+                            <th>Protocol</th>
+                            <th>Started</th>
+                            <th>Last Seen</th>
+                            <th>Process</th>
+                            <th>PID</th>
+                            <th>Prediction</th>
+                            <th>Score</th>
+                            <th>Risk</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="flow-table-body">
+                        <tr class="empty-row">
+                            <td colspan="14">Traffic entries will appear here when the stream starts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/application.js') }}"></script>
+</body>
+</html>
