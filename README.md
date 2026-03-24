@@ -1,49 +1,157 @@
-# Real-time Intrusion Detection Web App
-<b>Project III</b><br>
-<b>Nguyễn Việt Hoàng - 20194434</b><br>
-## About
-* Real-time Intrusion Detection System implementing Machine Learning. 
+# Real-Time Intrusion Detection System
 
-* We combine Supervised learning (RF) for detecting known attacks from CICIDS 2018 & SCVIC-APT datasets, and Unsupervised Learning (AE) for anomaly detection.
+This project is a Flask-based real-time Intrusion Detection System dashboard that captures network traffic, groups packets into flows, extracts flow features, and applies machine learning models to classify suspicious activity.
 
-* System descriptive diagram:
-![image](https://github.com/HoangNV2001/Real-time-IDS/assets/72451372/78e0b74c-9db6-4bf5-8591-6d7aa8247b22)
+The current version of this repository includes:
 
-## Requirements:
-1. Windows OS.
+- a redesigned live dashboard frontend
+- a flow detail page
+- Socket.IO-based real-time updates
+- support for the original legacy ML model stack in Python 3.9
+- a safe fallback/demo mode when real capture is unavailable
 
-2. Python 3.9:
-    * link 64-bit: https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe 
-    * link 32-bit: https://www.python.org/ftp/python/3.9.13/python-3.9.13.exe
+## Project Overview
 
-     <b> Note: select "Add Python 3.9 to PATH" in installation procedure.</b>
+The app works in 3 stages:
 
-3. Npcap 1.71:
-    https://npcap.com/dist/npcap-1.71.exe
+1. Capture network packets using Scapy + Npcap
+2. Convert packets into flows and extract traffic features
+3. Run trained ML models on those features and display the results in the browser
 
-## Download project folder & environment setups:
-<code>git clone https://github.com/HoangNV2001/APT_Detection
-    cd APT_Detection
-    # Create a virtual environment
-    python3.9 -m venv venv
-    # Activate that virtual environment
-    source venv/bin/activate
-    # Install the project requirements.
-    python -m pip install -r requirements.txt
-    # or: pip install -r requirements.txt</code>
+The ML setup combines:
 
-Run program:
+- Random Forest for known attack classification
+- Autoencoder for anomaly-oriented reconstruction behavior
+- LIME-based explanation artifacts for model interpretation support
 
-<code>python application.py</code>
+## Main Files
 
-Web app address: [http://localhost:5000](http://localhost:5000)
+- `application.py` - main Flask app, real-time capture logic, model loading, and Socket.IO events
+- `run_real.bat` - starts the app using the Python 3.9 legacy environment
+- `requirements.txt` - lightweight dependency set for modern/demo compatibility
+- `requirements-legacy.txt` - original-style legacy dependency set for real model execution
+- `flow/` - packet and flow feature extraction logic
+- `models/` - trained model artifacts used by the IDS
+- `templates/` - dashboard and detail page HTML
+- `static/` - CSS, JS, and image assets
 
-## Demo GUI
-* Main page, overview of real-time captured flows:
+## Requirements
 
-![image](https://github.com/HoangNV2001/Real-time-IDS/assets/72451372/90b42a1a-e2cb-4445-8036-4504e9c7c4ba)
+For the full real-capture version:
 
-* Flow detail page:
+1. Windows
+2. Python 3.9.x
+3. Npcap installed and working
 
-![image](https://github.com/HoangNV2001/Real-time-IDS/assets/72451372/c6ce1c6b-a006-461e-8872-d889abd69d0d)
+Recommended versions:
+
+- Python 3.9.13
+- Npcap 1.71 or newer
+
+## Setup
+
+Clone the repository and move into the project folder:
+
+```powershell
+git clone https://github.com/pratham-2023/Real-Time-Intrusion-Detection-System.git
+cd Real-Time-Intrusion-Detection-System
+```
+
+Create the Python 3.9 virtual environment:
+
+```powershell
+py -3.9 -m venv .venv39
+```
+
+Activate it:
+
+```powershell
+.\.venv39\Scripts\activate
+```
+
+Install the legacy dependencies:
+
+```powershell
+python -m pip install -r requirements-legacy.txt
+```
+
+## Run The Project
+
+Recommended:
+
+```powershell
+.\run_real.bat
+```
+
+Alternative:
+
+```powershell
+.\.venv39\Scripts\python.exe application.py
+```
+
+Open the app at:
+
+```text
+http://127.0.0.1:5000
+```
+
+## Dashboard Features
+
+- live connection status
+- real capture / demo stream status banner
+- active source IP chart
+- recent flow table
+- threat spotlight card
+- flow detail drilldown page
+- recent flow count and last update time in the top banner
+
+## Real Mode vs Demo Mode
+
+The app supports two operating modes:
+
+### Real Capture Mode
+
+Used when:
+
+- the Python 3.9 legacy environment is active
+- model files load correctly
+- packet capture support is available through Npcap
+
+In this mode, live traffic is sniffed and classified using the trained artifacts in `models/`.
+
+### Demo Fallback Mode
+
+Used when:
+
+- capture is unavailable
+- the legacy model environment is not active
+- required dependencies are missing
+
+In this mode, the frontend still works and generates synthetic flow data for presentation/testing.
+
+## Safe Testing
+
+Do not test this project by opening suspicious or malicious links.
+
+Use safe traffic instead:
+
+```powershell
+ping 8.8.8.8
+nslookup google.com
+curl https://example.com
+```
+
+You can also generate traffic by:
+
+- opening normal websites
+- streaming a video
+- using apps that access the internet
+
+These actions should produce visible flows in the dashboard.
+
+## Notes
+
+- The saved ML artifacts are legacy-version sensitive, which is why Python 3.9 is used for the real model path.
+- The modernized frontend and app fallback behavior were added so the project remains usable even when the full legacy stack is not available.
+- Large model files are stored directly in `models/`, so if you push this project to GitHub, be aware of repository size limits.
 
